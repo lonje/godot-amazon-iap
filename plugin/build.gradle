@@ -1,0 +1,32 @@
+plugins { id 'com.android.library' version '8.13.2' }
+
+android {
+    namespace = 'org.godotplugins.amazoniap'
+    compileSdk = 36
+    buildToolsVersion = '36.1.0'
+    defaultConfig { minSdk = 24 }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    testOptions {
+        unitTests.returnDefaultValues = true
+        // Amazon's jar has no stack map frames, which the desktop JVM's verifier refuses (Android's does not read them).
+        unitTests.all { jvmArgs '-XX:+UnlockDiagnosticVMOptions', '-XX:-BytecodeVerificationRemote' }
+    }
+}
+
+// The export plugin adds the SDK to the game's own Gradle build (addons/amazon_iap/plugin.gd): keep the same
+// version there. It is Amazon's, under the Program Materials License, and is never copied into a repository.
+def appstoreSdk = 'com.amazon.device:amazon-appstore-sdk:3.0.9'
+def godot = 'org.godotengine:godot:4.8.0.stable'
+
+dependencies {
+    compileOnly godot
+    compileOnly appstoreSdk
+    compileOnly 'androidx.annotation:annotation:1.9.1'
+    testImplementation godot
+    testImplementation appstoreSdk
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}
